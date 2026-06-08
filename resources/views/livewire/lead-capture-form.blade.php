@@ -12,6 +12,12 @@
         </div>
     @endif
 
+    @error('form')
+        <div class="rounded-[1.75rem] border border-rose-500/20 bg-rose-500/10 p-5 text-sm text-rose-200" role="alert">
+            {{ $message }}
+        </div>
+    @enderror
+
     <form wire:submit.prevent="submit" class="space-y-5">
         <div class="grid gap-4 sm:grid-cols-2">
             <label class="space-y-2 text-sm text-slate-300">

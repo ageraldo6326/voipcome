@@ -35,4 +35,11 @@ return [
         ],
     ],
 
+    'n8n' => [
+        'webhook' => env('N8N_WEBHOOK_URL'),
+        'secret' => env('N8N_WEBHOOK_SECRET'),
+        'username' => env('N8N_WEBHOOK_USERNAME'),
+        'password' => env('N8N_WEBHOOK_PASSWORD'),
+    ],
+
 ];
