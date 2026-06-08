@@ -133,12 +133,12 @@ class HomeController extends Controller
       [
         'title' => 'Cómo implementar VICIdial paso a paso',
         'description' => 'Guía técnica ligera para desplegar campañas con métricas en vivo.',
-        'href' => 'https://www.youtube.com/',
+        'href' => 'https://www.youtube.com/watch?v=L5zrg49nCb0',
       ],
       [
-        'title' => 'Automatizando procesos con n8n y Laravel',
+        'title' => 'Automatizando procesos con n8n',
         'description' => 'Integración práctica entre automatización y aplicaciones empresariales.',
-        'href' => 'https://www.youtube.com/',
+        'href' => 'https://youtu.be/2U8yoGORD38',
       ],
     ];
 

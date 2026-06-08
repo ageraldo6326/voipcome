@@ -251,8 +251,8 @@
                         <div>
                             <p class="font-semibold text-slate-200">Contacto</p>
                             <ul class="mt-4 space-y-3 text-sm text-slate-400">
-                                <li>hello@voipcom.net</li>
-                                <li>WhatsApp: +54 9 11 1234 5678</li>
+                                <li>info@voipcom.net</li>
+                                <li>WhatsApp: +18297639977</li>
                                 <li>LinkedIn / YouTube / Blog</li>
                             </ul>
                         </div>
