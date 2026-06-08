@@ -34,7 +34,7 @@ class LeadCaptureForm extends Component
     $this->submitted = true;
     $this->reset(['name', 'company', 'email', 'whatsapp', 'service', 'message']);
 
-    $this->dispatchBrowserEvent('lead-submitted');
+    $this->dispatch('lead-submitted');
   }
 
   public function render()
