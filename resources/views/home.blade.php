@@ -30,13 +30,10 @@
                             VoIP Empresarial</p>
                         <h1 class="text-4xl font-semibold tracking-tight text-white sm:text-5xl lg:text-6xl">Soluciones
                             VoIP, Call Centers y Automatización Inteligente para Empresas</h1>
-                        <p class="mt-6 max-w-2xl text-lg leading-8 text-slate-300">Implementamos VICIdial, Asterisk,
-                            Laravel, n8n e Inteligencia Artificial para optimizar operaciones, reducir costos y aumentar la
-                            productividad.</p>
+                        <p class="mt-6 max-w-2xl text-lg leading-8 text-slate-300">Implementamos VICIdial, Issabel/Asterisk, software de telefonía y Laravel para convertir tus procesos en ingresos claros y recurrentes.</p>
                         <div class="mt-10 flex flex-col gap-4 sm:flex-row sm:items-center">
                             <a href="#contacto"
-                                class="inline-flex items-center justify-center rounded-full bg-amber-500 px-6 py-3 text-sm font-semibold text-slate-950 transition hover:bg-amber-400">Solicitar
-                                Asesoría</a>
+                                class="inline-flex items-center justify-center rounded-full bg-amber-500 px-6 py-3 text-sm font-semibold text-slate-950 transition hover:bg-amber-400">Solicitar propuesta</a>
                             <a href="#youtube"
                                 class="inline-flex items-center justify-center rounded-full border border-slate-600 bg-slate-900/90 px-6 py-3 text-sm font-semibold text-slate-100 transition hover:border-slate-400 hover:text-white">Ver
                                 Canal de YouTube</a>
@@ -206,19 +203,16 @@
             <div class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
                 <div class="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-start">
                     <div class="space-y-6">
-                        <h2 class="text-3xl font-semibold tracking-tight text-white sm:text-4xl">Captura de leads</h2>
-                        <p class="text-slate-400">Comparte tu proyecto, servicio de interés y objetivo. Nuestro equipo te
-                            contactará con una propuesta técnica y comercial personalizada.</p>
+                        <h2 class="text-3xl font-semibold tracking-tight text-white sm:text-4xl">Solicitud de proyecto</h2>
+                        <p class="text-slate-400">Cuéntanos tu reto con VICIdial, Issabel/Asterisk, telefonía o desarrollo Laravel. Recibirás una propuesta técnica y comercial en menos de 24 horas.</p>
                         <dl class="grid gap-4 sm:grid-cols-2">
                             <div class="rounded-3xl bg-slate-900/80 p-5 border border-slate-800/70">
-                                <dt class="text-sm font-semibold uppercase tracking-[0.18em] text-amber-300">Servicios</dt>
-                                <dd class="mt-2 text-slate-300">VICIdial, Asterisk, n8n, IA, Laravel y consultoría.</dd>
+                                <dt class="text-sm font-semibold uppercase tracking-[0.18em] text-amber-300">Objetivo</dt>
+                                <dd class="mt-2 text-slate-300">Mejorar servicio, reducir costos y escalar operaciones con tecnología real.</dd>
                             </div>
                             <div class="rounded-3xl bg-slate-900/80 p-5 border border-slate-800/70">
-                                <dt class="text-sm font-semibold uppercase tracking-[0.18em] text-amber-300">Preparado para
-                                    n8n</dt>
-                                <dd class="mt-2 text-slate-300">Formulario listo para conectar con Webhooks y
-                                    automatizaciones.</dd>
+                                <dt class="text-sm font-semibold uppercase tracking-[0.18em] text-amber-300">Conexión n8n</dt>
+                                <dd class="mt-2 text-slate-300">Formulario listo para conectar con Webhooks y activar el seguimiento automático.</dd>
                             </div>
                         </dl>
                     </div>

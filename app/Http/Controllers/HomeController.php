@@ -11,55 +11,55 @@ class HomeController extends Controller
     $services = [
       [
         'title' => 'Implementación de VICIdial',
-        'description' => 'Instalación y configuración de campañas, agentes y reportes para centros de contacto de alto rendimiento.',
-        'href' => '#servicios',
-        'cta' => 'Más información',
+        'description' => 'Montaje completo de campañas, scripting y monitoreo para call centers con indicadores reales de rendimiento.',
+        'href' => '#contacto',
+        'cta' => 'Solicitar presupuesto',
         'icon' => '<svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z"/><path d="M8 9h8M8 13h8M8 17h4"/></svg>',
       ],
       [
-        'title' => 'Soluciones Asterisk',
-        'description' => 'Despliegues robustos de PBX, IVR y enrutamiento inteligente para operaciones confiables y escalables.',
-        'href' => '#servicios',
-        'cta' => 'Más información',
+        'title' => 'Soluciones Issabel y Asterisk',
+        'description' => 'Instalación, migración y optimización de PBX empresariales para atención, IVR y enrutamiento inteligente.',
+        'href' => '#contacto',
+        'cta' => 'Solicitar auditoría',
         'icon' => '<svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M2 12h20"/></svg>',
       ],
       [
         'title' => 'Automatización con n8n',
-        'description' => 'Flujos automatizados que integran VoIP, CRM y procesos internos para reducir tareas manuales.',
-        'href' => '#servicios',
-        'cta' => 'Más información',
+        'description' => 'Integración entre VoIP, CRM y procesos internos para reducir tareas manuales y acelerar la respuesta a clientes.',
+        'href' => '#contacto',
+        'cta' => 'Solicitar automatización',
         'icon' => '<svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h8M8 12h8M8 18h8"/><path d="M4 6h.01M4 12h.01M4 18h.01M20 6h.01M20 12h.01M20 18h.01"/></svg>',
       ],
       [
         'title' => 'Integración de IA',
-        'description' => 'Sistemas inteligentes que analizan datos, generan respuestas y optimizan la experiencia de cliente.',
-        'href' => '#servicios',
-        'cta' => 'Más información',
+        'description' => 'Análisis inteligente y respuestas automáticas que optimizan atención, métricas y ventas en tus procesos de voz.',
+        'href' => '#contacto',
+        'cta' => 'Solicitar solución',
         'icon' => '<svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3 5 5 .7-3.8 3.7.9 5L12 15l-4.1 2.3.9-5L4 7.7 9 7l3-5z"/></svg>',
       ],
       [
         'title' => 'Desarrollo Laravel',
-        'description' => 'Aplicaciones personalizadas con arquitectura modular, APIs y paneles administrativos listos para crecer.',
-        'href' => '#servicios',
-        'cta' => 'Más información',
+        'description' => 'Aplicaciones empresariales seguras y escalables con paneles administrativos y APIs integradas a tus operaciones VoIP.',
+        'href' => '#contacto',
+        'cta' => 'Solicitar desarrollo',
         'icon' => '<svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>',
       ],
       [
         'title' => 'Consultoría Tecnológica',
-        'description' => 'Estrategia, auditoría y hoja de ruta técnica enfocada en VoIP, Call Centers y automatización empresarial.',
-        'href' => '#servicios',
-        'cta' => 'Más información',
+        'description' => 'Auditoría técnica, hoja de ruta y recomendaciones para convertir tu infraestructura VoIP y software en una ventaja competitiva.',
+        'href' => '#contacto',
+        'cta' => 'Solicitar consultoría',
         'icon' => '<svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 6v4l3 2"/></svg>',
       ],
     ];
 
     $benefits = [
-      'Experiencia práctica en implementación y operación real de centros de llamadas.',
-      'Soluciones modulares diseñadas para escalar con su negocio y su tecnología.',
-      'Despliegues ágiles que aceleran el retorno de inversión desde la primera semana.',
-      'Soporte especializado 24/7 para infraestructura VoIP y procesos críticos.',
-      'Automatización de tareas repetitivas y sincronización de sistemas vía n8n.',
-      'Optimización de costos con arquitectura técnica robusta y definición de métricas.',
+      'Generamos propuestas técnicas y comerciales alineadas a tus objetivos de negocio.',
+      'Soporte especializado para minimizar tiempos de inactividad y mantener tu PBX activo.',
+      'Reducción de costos operativos con arquitecturas VoIP bien diseñadas y seguras.',
+      'Automatización con n8n para liberar equipos comerciales y mejorar la experiencia del cliente.',
+      'Soluciones Laravel listas para escalar con tus próximos proyectos y nuevos canales de venta.',
+      'Entrega de resultados medibles: más leads, menos abandonos y procesos más rápidos.',
     ];
 
     $caseStudies = [
@@ -88,22 +88,22 @@ class HomeController extends Controller
     $courses = [
       [
         'title' => 'Curso VICIdial',
-        'description' => 'Capacitación práctica en campañas, agents y métricas de desempeño.',
+        'description' => 'Despliegue en producción, configuración de campañas y análisis de resultados.',
         'href' => '#cursos',
       ],
       [
-        'title' => 'Curso Asterisk',
-        'description' => 'Configuración de PBX, IVR y enrutamiento para ambientes empresariales.',
+        'title' => 'Curso Issabel/Asterisk',
+        'description' => 'Configuración de PBX, IVR, enrutamiento y buenas prácticas para telefonía empresarial.',
         'href' => '#cursos',
       ],
       [
         'title' => 'Curso n8n',
-        'description' => 'Automatización de procesos con flujos visuales y conexiones entre sistemas.',
+        'description' => 'Automatizaciones prácticas para conectar VoIP, CRM y procesos internos con bajo mantenimiento.',
         'href' => '#cursos',
       ],
       [
         'title' => 'Curso Laravel',
-        'description' => 'Desarrollo de aplicaciones seguras, escalables y orientadas a negocios.',
+        'description' => 'Construcción de aplicaciones empresariales seguras, escalables y listas para integrar APIs.',
         'href' => '#cursos',
       ],
     ];
