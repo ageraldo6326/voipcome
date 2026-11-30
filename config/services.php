@@ -36,10 +36,15 @@ return [
     ],
 
     'n8n' => [
-        'webhook' => env('N8N_WEBHOOK_URL'),
-        'secret' => env('N8N_WEBHOOK_SECRET'),
-        'username' => env('N8N_WEBHOOK_USERNAME'),
-        'password' => env('N8N_WEBHOOK_PASSWORD'),
+        'chat' => [
+            'webhook_url' => env('N8N_CHAT_WEBHOOK_URL'),
+            'username' => env('N8N_CHAT_USERNAME'),
+            'password' => env('N8N_CHAT_PASSWORD'),
+            'connect_timeout' => (int) env('N8N_CHAT_CONNECT_TIMEOUT', 5),
+            'timeout' => (int) env('N8N_CHAT_TIMEOUT', 20),
+            'message_max_length' => (int) env('N8N_CHAT_MESSAGE_MAX_LENGTH', 2000),
+            'rate_limit_per_minute' => (int) env('N8N_CHAT_RATE_LIMIT_PER_MINUTE', 10),
+        ],
     ],
 
 ];

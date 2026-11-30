@@ -9,3 +9,61 @@
     --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
         'Segoe UI Symbol', 'Noto Color Emoji';
 }
+
+:root {
+    --chat--color--primary: #16a34a;
+    --chat--color--primary-shade-50: #15803d;
+    --chat--color--primary--shade-100: #166534;
+    --chat--color--secondary: #0284c7;
+    --chat--color-secondary-shade-50: #0369a1;
+    --chat--color-dark: #0f172a;
+    --chat--color-light: #f8fafc;
+    --chat--color-light-shade-50: #e2e8f0;
+    --chat--color-light-shade-100: #cbd5e1;
+    --chat--color-white: #ffffff;
+    --chat--font-family: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif;
+    --chat--window--width: 390px;
+    --chat--window--height: min(620px, calc(100dvh - 7rem));
+    --chat--window--bottom: max(1.25rem, env(safe-area-inset-bottom));
+    --chat--window--right: max(1.25rem, env(safe-area-inset-right));
+    --chat--window--border-radius: 1rem;
+    --chat--window--border: 1px solid rgb(51 65 85 / 0.85);
+    --chat--window--z-index: 60;
+    --chat--toggle--size: 58px;
+    --chat--toggle--background: #16a34a;
+    --chat--toggle--hover--background: #15803d;
+    --chat--toggle--active--background: #166534;
+    --chat--header--background: linear-gradient(135deg, #0f172a, #172554);
+    --chat--header--padding: 1rem 1.25rem;
+    --chat--heading--font-size: 1.25rem;
+    --chat--subtitle--font-size: 0.875rem;
+    --chat--subtitle--line-height: 1.4;
+    --chat--message--font-size: 0.95rem;
+    --chat--message--user--background: #0284c7;
+    --chat--message--bot--background: #ffffff;
+    --chat--message--bot--color: #0f172a;
+}
+
+.chat-window-wrapper .chat-window {
+    box-shadow: 0 24px 60px rgb(2 6 23 / 0.45);
+}
+
+.chat-window-wrapper .chat-window-toggle {
+    box-shadow: 0 12px 28px rgb(22 163 74 / 0.38);
+}
+
+.chat-powered-by {
+    display: none;
+}
+
+@media (max-width: 640px) {
+    :root {
+        --chat--window--width: calc(100vw - 1.5rem);
+        --chat--window--height: min(72dvh, 620px);
+        --chat--window--bottom: max(0.75rem, env(safe-area-inset-bottom));
+        --chat--window--right: max(0.75rem, env(safe-area-inset-right));
+        --chat--toggle--size: 54px;
+        --chat--header--padding: 0.875rem 1rem;
+        --chat--message--font-size: 0.9rem;
+    }
+}
