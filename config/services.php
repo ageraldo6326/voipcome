@@ -36,14 +36,28 @@ return [
     ],
 
     'n8n' => [
+        'lead' => [
+            'webhook_url' => env('N8N_WEBHOOK_URL'),
+            'secret' => env('N8N_WEBHOOK_SECRET'),
+            'username' => env('N8N_WEBHOOK_USERNAME'),
+            'password' => env('N8N_WEBHOOK_PASSWORD'),
+            'timeout' => (int) env('N8N_WEBHOOK_TIMEOUT', 10),
+            'rate_limit_per_minute' => (int) env('N8N_LEAD_RATE_LIMIT_PER_MINUTE', 5),
+            'rate_limit_per_hour' => (int) env('N8N_LEAD_RATE_LIMIT_PER_HOUR', 30),
+        ],
         'chat' => [
+            'enabled' => (bool) env('N8N_CHAT_ENABLED', true),
             'webhook_url' => env('N8N_CHAT_WEBHOOK_URL'),
             'username' => env('N8N_CHAT_USERNAME'),
             'password' => env('N8N_CHAT_PASSWORD'),
             'connect_timeout' => (int) env('N8N_CHAT_CONNECT_TIMEOUT', 5),
             'timeout' => (int) env('N8N_CHAT_TIMEOUT', 20),
             'message_max_length' => (int) env('N8N_CHAT_MESSAGE_MAX_LENGTH', 2000),
+            'response_max_length' => (int) env('N8N_CHAT_RESPONSE_MAX_LENGTH', 10000),
             'rate_limit_per_minute' => (int) env('N8N_CHAT_RATE_LIMIT_PER_MINUTE', 10),
+            'rate_limit_per_hour' => (int) env('N8N_CHAT_RATE_LIMIT_PER_HOUR', 30),
+            'session_limit_per_hour' => (int) env('N8N_CHAT_SESSION_LIMIT_PER_HOUR', 20),
+            'global_limit_per_day' => (int) env('N8N_CHAT_GLOBAL_LIMIT_PER_DAY', 250),
         ],
     ],
 

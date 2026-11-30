@@ -6,6 +6,7 @@ use Illuminate\Http\Client\ConnectionException;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Facades\Validator;
 use JsonException;
 use Throwable;
@@ -18,7 +19,9 @@ class VoipcomChatController extends Controller
             'action' => ['required', 'string', 'in:sendMessage'],
             'sessionId' => ['required', 'string', 'max:128', 'regex:/^[A-Za-z0-9._:-]+$/'],
             'chatInput' => ['required', 'string', 'max:'.config('services.n8n.chat.message_max_length')],
-            'metadata' => ['sometimes', 'array', 'max:10'],
+            'metadata' => ['sometimes', 'array:channel,locale'],
+            'metadata.channel' => ['sometimes', 'string', 'in:voipcom.net'],
+            'metadata.locale' => ['sometimes', 'string', 'in:es-DO'],
         ]);
 
         if ($validator->fails()) {
@@ -40,15 +43,32 @@ class VoipcomChatController extends Controller
         }
 
         $payload = $validator->validated();
+        $payload['metadata'] = [
+            'channel' => 'voipcom.net',
+            'locale' => 'es-DO',
+        ];
+
+        $username = (string) config('services.n8n.chat.username');
+        $password = (string) config('services.n8n.chat.password');
+
+        if (($username === '') !== ($password === '')) {
+            return $this->chatError('El asistente no está disponible en este momento.', 503);
+        }
+
+        $globalLimit = max(1, (int) config('services.n8n.chat.global_limit_per_day'));
+
+        if (RateLimiter::tooManyAttempts('voipcom-chat:global', $globalLimit)) {
+            return $this->chatError('El asistente alcanzó su capacidad diaria. Inténtalo más tarde.', 503);
+        }
+
+        RateLimiter::hit('voipcom-chat:global', 86400);
 
         try {
             $client = Http::asJson()
                 ->acceptJson()
+                ->withoutRedirecting()
                 ->connectTimeout((int) config('services.n8n.chat.connect_timeout'))
                 ->timeout((int) config('services.n8n.chat.timeout'));
-
-            $username = (string) config('services.n8n.chat.username');
-            $password = (string) config('services.n8n.chat.password');
 
             if ($username !== '' && $password !== '') {
                 $client = $client->withBasicAuth($username, $password);
@@ -73,7 +93,18 @@ class VoipcomChatController extends Controller
                 return $this->chatError('Recibí una respuesta no válida del asistente.', 502);
             }
 
-            return response()->json($body);
+            $output = collect(['output', 'text', 'message'])
+                ->map(fn (string $key) => $body[$key] ?? null)
+                ->first(fn (mixed $value) => is_string($value) && trim($value) !== '');
+
+            if (
+                ! is_string($output)
+                || mb_strlen($output) > (int) config('services.n8n.chat.response_max_length')
+            ) {
+                return $this->chatError('Recibí una respuesta no válida del asistente.', 502);
+            }
+
+            return response()->json(['output' => $output]);
         } catch (ConnectionException) {
             return $this->chatError(
                 'No pude conectar con el asistente. Comprueba tu conexión e inténtalo otra vez.',

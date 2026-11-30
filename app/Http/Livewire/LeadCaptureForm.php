@@ -4,112 +4,130 @@ namespace App\Http\Livewire;
 
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\RateLimiter;
 use Livewire\Component;
 
 class LeadCaptureForm extends Component
 {
-  public string $name = '';
-  public string $company = '';
-  public string $email = '';
-  public string $whatsapp = '';
-  public string $service = '';
-  public string $message = '';
-  public bool $submitted = false;
+    public string $name = '';
 
-  protected function rules(): array
-  {
-    return [
-      'name' => ['required', 'string', 'max:80'],
-      'company' => ['nullable', 'string', 'max:120'],
-      'email' => ['required', 'email', 'max:120'],
-      'whatsapp' => ['nullable', 'string', 'max:30'],
-      'service' => ['required', 'string', 'max:80'],
-      'message' => ['nullable', 'string', 'max:500'],
-    ];
-  }
+    public string $company = '';
 
-  public function submit(): void
-  {
-    $validated = $this->validate();
+    public string $email = '';
 
-    $webhook = config('services.n8n.webhook') ?? env('N8N_WEBHOOK_URL');
-    $secret = config('services.n8n.secret') ?? env('N8N_WEBHOOK_SECRET');
-    $username = config('services.n8n.username') ?? env('N8N_WEBHOOK_USERNAME');
-    $password = config('services.n8n.password') ?? env('N8N_WEBHOOK_PASSWORD');
+    public string $whatsapp = '';
 
-    if (empty($webhook)) {
-      Log::warning('n8n webhook not configured');
-      $this->addError('form', 'Webhook n8n no configurado. Contacta al administrador.');
-      return;
+    public string $service = '';
+
+    public string $message = '';
+
+    public bool $submitted = false;
+
+    protected function rules(): array
+    {
+        return [
+            'name' => ['required', 'string', 'max:80'],
+            'company' => ['nullable', 'string', 'max:120'],
+            'email' => ['required', 'email', 'max:120'],
+            'whatsapp' => ['nullable', 'string', 'max:30'],
+            'service' => ['required', 'string', 'max:80'],
+            'message' => ['nullable', 'string', 'max:500'],
+        ];
     }
 
-    $payload = [
-      'name' => $validated['name'],
-      'company' => $validated['company'] ?? null,
-      'email' => $validated['email'],
-      'whatsapp' => $validated['whatsapp'] ?? null,
-      'service' => $validated['service'],
-      'message' => $validated['message'] ?? null,
-      'sent_at' => now()->toIso8601String(),
-    ];
+    public function submit(): void
+    {
+        $validated = $this->validate();
 
-    try {
-      $body = json_encode($payload, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
-      $signature = $secret ? hash_hmac('sha256', $body, $secret) : null;
+        $webhook = (string) config('services.n8n.lead.webhook_url');
+        $secret = (string) config('services.n8n.lead.secret');
+        $username = (string) config('services.n8n.lead.username');
+        $password = (string) config('services.n8n.lead.password');
 
-      $headers = ['Content-Type' => 'application/json'];
-      if ($signature) {
-        $headers['X-N8N-Signature'] = $signature;
-      }
+        if (! $this->isValidHttpsUrl($webhook) || ($username === '') !== ($password === '')) {
+            Log::warning('n8n webhook not configured');
+            $this->addError('form', 'No pudimos enviar tu solicitud en este momento.');
 
-      $request = Http::timeout(10)->acceptJson()->withHeaders($headers);
-      if (!empty($username) && !empty($password)) {
-        $request = $request->withBasicAuth($username, $password);
-      }
+            return;
+        }
 
-      $response = $request->withBody($body, 'application/json')->post($webhook);
+        $rateLimitKey = 'voipcom-lead:'.hash('sha256', request()->ip() ?: 'unknown');
+        $minuteLimit = max(1, (int) config('services.n8n.lead.rate_limit_per_minute'));
+        $hourLimit = max(1, (int) config('services.n8n.lead.rate_limit_per_hour'));
 
-      if ($response->successful()) {
-        $this->submitted = true;
-        $this->reset(['name', 'company', 'email', 'whatsapp', 'service', 'message']);
-        $this->dispatch('lead-submitted');
-        return;
-      }
+        if (
+            RateLimiter::tooManyAttempts("{$rateLimitKey}:minute", $minuteLimit)
+            || RateLimiter::tooManyAttempts("{$rateLimitKey}:hour", $hourLimit)
+        ) {
+            $this->addError('form', 'Has enviado varias solicitudes. Espera un momento e inténtalo otra vez.');
 
-      $status = $response->status();
-      $body = $response->body();
-      $message = match ($status) {
-        401 => 'Autenticación fallida en el webhook n8n. Revisa usuario/clave.',
-        403 => 'Acceso denegado al webhook n8n. Revisa permisos y credenciales.',
-        404 => 'El webhook n8n no está activo o no existe. Verifica el flujo en n8n.',
-        default => 'Hubo un problema enviando los datos. Intenta más tarde.',
-      };
+            return;
+        }
 
-      Log::warning('n8n webhook non-success', [
-        'status' => $status,
-        'response_body' => $body,
-        'payload_summary' => [
-          'email' => $payload['email'],
-          'service' => $payload['service'],
-        ],
-      ]);
+        $payload = [
+            'name' => $validated['name'],
+            'company' => $validated['company'] ?? null,
+            'email' => $validated['email'],
+            'whatsapp' => $validated['whatsapp'] ?? null,
+            'service' => $validated['service'],
+            'message' => $validated['message'] ?? null,
+            'sent_at' => now()->toIso8601String(),
+        ];
 
-      $this->addError('form', $message);
-    } catch (\Throwable $e) {
-      Log::error('n8n webhook error', [
-        'error' => $e->getMessage(),
-        'payload_summary' => [
-          'email' => $payload['email'],
-          'service' => $payload['service'],
-        ],
-      ]);
+        try {
+            RateLimiter::hit("{$rateLimitKey}:minute", 60);
+            RateLimiter::hit("{$rateLimitKey}:hour", 3600);
 
-      $this->addError('form', 'Error de conexión al enviar los datos.');
+            $body = json_encode($payload, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
+            $signature = $secret ? hash_hmac('sha256', $body, $secret) : null;
+
+            $headers = ['Content-Type' => 'application/json'];
+            if ($signature) {
+                $headers['X-N8N-Signature'] = $signature;
+            }
+
+            $request = Http::connectTimeout(5)
+                ->timeout((int) config('services.n8n.lead.timeout'))
+                ->withoutRedirecting()
+                ->acceptJson()
+                ->withHeaders($headers);
+            if ($username !== '' && $password !== '') {
+                $request = $request->withBasicAuth($username, $password);
+            }
+
+            $response = $request->withBody($body, 'application/json')->post($webhook);
+
+            if ($response->successful()) {
+                $this->submitted = true;
+                $this->reset(['name', 'company', 'email', 'whatsapp', 'service', 'message']);
+                $this->dispatch('lead-submitted');
+
+                return;
+            }
+
+            Log::warning('n8n webhook non-success', [
+                'status' => $response->status(),
+            ]);
+
+            $this->addError('form', 'Hubo un problema enviando los datos. Intenta más tarde.');
+        } catch (\Throwable) {
+            Log::error('n8n webhook request failed');
+
+            $this->addError('form', 'Error de conexión al enviar los datos.');
+        }
     }
-  }
 
-  public function render()
-  {
-    return view('livewire.lead-capture-form');
-  }
+    private function isValidHttpsUrl(string $url): bool
+    {
+        $parts = parse_url($url);
+
+        return is_array($parts)
+          && ($parts['scheme'] ?? null) === 'https'
+          && ! empty($parts['host']);
+    }
+
+    public function render()
+    {
+        return view('livewire.lead-capture-form');
+    }
 }
