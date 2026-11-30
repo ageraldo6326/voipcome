@@ -19,19 +19,73 @@
 }
 
 .voipcom-chat-toggle {
-    width: 3.625rem;
-    height: 3.625rem;
+    position: relative;
+    display: grid;
+    width: 4rem;
+    height: 4rem;
+    place-items: center;
     border-radius: 9999px;
-    border: 1px solid rgb(134 239 172 / 0.45);
-    background: #16a34a;
+    border: 1px solid rgb(255 255 255 / 0.38);
+    background: linear-gradient(135deg, #22c55e 5%, #10b981 48%, #0ea5e9 115%);
     color: #fff;
-    font-weight: 700;
-    box-shadow: 0 12px 28px rgb(22 163 74 / 0.38);
+    box-shadow:
+        0 16px 34px rgb(16 185 129 / 0.34),
+        0 5px 12px rgb(2 6 23 / 0.24),
+        inset 0 1px 0 rgb(255 255 255 / 0.32);
+    transition: transform 180ms ease, box-shadow 180ms ease, filter 180ms ease;
+    animation: voipcom-chat-float 3.2s ease-in-out infinite;
 }
 
-.voipcom-chat-toggle:hover,
+.voipcom-chat-toggle::after {
+    position: absolute;
+    top: -0.2rem;
+    right: -0.1rem;
+    display: grid;
+    width: 1.25rem;
+    height: 1.25rem;
+    place-items: center;
+    border: 2px solid #052e2b;
+    border-radius: 9999px;
+    background: #facc15;
+    color: #422006;
+    content: '✦';
+    font-size: 0.65rem;
+    box-shadow: 0 3px 10px rgb(250 204 21 / 0.35);
+}
+
+.voipcom-chat-toggle-icon {
+    width: 2rem;
+    height: 2rem;
+    filter: drop-shadow(0 2px 3px rgb(2 6 23 / 0.22));
+}
+
+.voipcom-chat-toggle:hover {
+    background: linear-gradient(135deg, #4ade80 5%, #10b981 48%, #38bdf8 115%);
+    box-shadow:
+        0 19px 40px rgb(16 185 129 / 0.42),
+        0 7px 15px rgb(2 6 23 / 0.26),
+        inset 0 1px 0 rgb(255 255 255 / 0.38);
+    filter: saturate(1.08);
+    transform: translateY(-3px) scale(1.05) rotate(-2deg);
+}
+
+.voipcom-chat-toggle:focus-visible {
+    outline: 3px solid rgb(125 211 252 / 0.9);
+    outline-offset: 4px;
+}
+
 .voipcom-chat-send:hover {
     background: #15803d;
+}
+
+@keyframes voipcom-chat-float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-4px);
+    }
 }
 
 .voipcom-chat-panel {
@@ -171,8 +225,8 @@
     }
 
     .voipcom-chat-toggle {
-        width: 3.375rem;
-        height: 3.375rem;
+        width: 3.75rem;
+        height: 3.75rem;
     }
 
     .voipcom-chat-header {
@@ -181,5 +235,12 @@
 
     .voipcom-chat-message {
         font-size: 0.9rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .voipcom-chat-toggle {
+        animation: none;
+        transition: none;
     }
 }

@@ -27,10 +27,36 @@ if (chatTarget && csrfToken) {
     };
 
     const sessionId = randomSessionId();
-    const toggle = createElement('button', 'voipcom-chat-toggle', 'IA');
+    const toggle = createElement('button', 'voipcom-chat-toggle');
     toggle.type = 'button';
     toggle.setAttribute('aria-label', 'Abrir asistente comercial');
     toggle.setAttribute('aria-expanded', 'false');
+
+    const toggleIcon = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    toggleIcon.setAttribute('viewBox', '0 0 24 24');
+    toggleIcon.setAttribute('aria-hidden', 'true');
+    toggleIcon.classList.add('voipcom-chat-toggle-icon');
+
+    const bubble = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    bubble.setAttribute('d', 'M20 15a4 4 0 0 1-4 4H9l-5 3v-5.5A4 4 0 0 1 3 14V8a4 4 0 0 1 4-4h9a4 4 0 0 1 4 4v7Z');
+    bubble.setAttribute('fill', 'none');
+    bubble.setAttribute('stroke', 'currentColor');
+    bubble.setAttribute('stroke-width', '1.8');
+    bubble.setAttribute('stroke-linecap', 'round');
+    bubble.setAttribute('stroke-linejoin', 'round');
+
+    const dots = [8, 12, 16].map((position) => {
+        const dot = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+        dot.setAttribute('cx', String(position));
+        dot.setAttribute('cy', '11.5');
+        dot.setAttribute('r', '1');
+        dot.setAttribute('fill', 'currentColor');
+
+        return dot;
+    });
+
+    toggleIcon.append(bubble, ...dots);
+    toggle.append(toggleIcon);
 
     const panel = createElement('section', 'voipcom-chat-panel');
     panel.hidden = true;
@@ -93,6 +119,13 @@ if (chatTarget && csrfToken) {
 
     toggle.addEventListener('click', () => setOpen(true));
     close.addEventListener('click', () => setOpen(false));
+
+    input.addEventListener('keydown', (event) => {
+        if (event.key === 'Enter' && !event.shiftKey && !event.isComposing) {
+            event.preventDefault();
+            form.requestSubmit();
+        }
+    });
 
     form.addEventListener('submit', async (event) => {
         event.preventDefault();
