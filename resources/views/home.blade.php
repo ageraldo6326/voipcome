@@ -3,12 +3,14 @@
 @section('content')
     <header class="border-b border-slate-700/70 bg-slate-950/90 backdrop-blur sticky top-0 z-50">
         <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-5 sm:px-6 lg:px-8">
-            <a href="/" class="text-lg font-semibold tracking-tight text-white">VOIPCOM.NET</a>
-            <nav class="hidden gap-8 text-sm text-slate-300 md:flex">
+            <a href="{{ route('home') }}" class="text-lg font-semibold tracking-tight text-white"
+                aria-label="VOIPCOM.NET, página de inicio">VOIPCOM.NET</a>
+            <nav class="hidden gap-8 text-sm text-slate-300 md:flex" aria-label="Navegación principal">
                 <a href="#servicios" class="transition hover:text-white">Servicios</a>
                 <a href="#casos" class="transition hover:text-white">Casos</a>
                 <a href="#youtube" class="transition hover:text-white">YouTube</a>
                 <a href="#cursos" class="transition hover:text-white">Cursos</a>
+                <a href="#preguntas" class="transition hover:text-white">Preguntas</a>
                 <a href="#contacto" class="transition hover:text-white">Contacto</a>
             </nav>
             <div class="flex items-center gap-3">
@@ -160,7 +162,7 @@
                             </div>
                             <h3 class="text-xl font-semibold text-white">{{ $video['title'] }}</h3>
                             <p class="mt-3 text-slate-400">{{ $video['description'] }}</p>
-                            <a href="{{ $video['href'] }}" target="_blank"
+                            <a href="{{ $video['href'] }}" target="_blank" rel="noopener noreferrer"
                                 class="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-amber-300 transition hover:text-white">Ver
                                 en YouTube</a>
                         </article>
@@ -169,7 +171,7 @@
                 <div class="mt-10 flex flex-col items-start gap-4 sm:flex-row sm:items-center">
                     <p class="text-slate-300">Suscríbete para recibir actualizaciones técnicas y nuevos videos de VoIP y
                         automatización.</p>
-                    <a href="https://www.youtube.com/" target="_blank"
+                    <a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer"
                         class="rounded-full bg-white px-5 py-3 text-sm font-semibold text-slate-950 transition hover:bg-slate-200">Suscribirse</a>
                 </div>
             </div>
@@ -194,6 +196,24 @@
                 <div class="mt-12 grid gap-6 lg:grid-cols-3">
                     @foreach ($testimonials as $testimonial)
                         @include('components.testimonial-card', ['testimonial' => $testimonial])
+                    @endforeach
+                </div>
+            </div>
+        </section>
+
+        <section id="preguntas" class="border-b border-slate-800/80 bg-slate-950/90">
+            <div class="mx-auto max-w-5xl px-4 py-16 sm:px-6 lg:px-8">
+                <x-section-heading title="Preguntas frecuentes sobre VoIP y call centers"
+                    description="Respuestas claras sobre implementación de VICIdial, PBX Asterisk, integraciones y automatización." />
+                <div class="mt-12 space-y-4">
+                    @foreach ($faqs as $faq)
+                        <details class="group rounded-3xl border border-slate-800/80 bg-slate-900/80 p-6">
+                            <summary
+                                class="cursor-pointer list-none pr-8 text-lg font-semibold text-white marker:content-none">
+                                {{ $faq['question'] }}
+                            </summary>
+                            <p class="mt-4 max-w-3xl leading-7 text-slate-400">{{ $faq['answer'] }}</p>
+                        </details>
                     @endforeach
                 </div>
             </div>
@@ -238,17 +258,20 @@
                             <ul class="mt-4 space-y-3 text-sm text-slate-400">
                                 <li><a href="#servicios" class="transition hover:text-white">Servicios</a></li>
                                 <li><a href="#cursos" class="transition hover:text-white">Cursos</a></li>
-                                <li><a href="#casos" class="transition hover:text-white">Blog</a></li>
+                                <li><a href="#casos" class="transition hover:text-white">Casos de éxito</a></li>
                                 <li><a href="#youtube" class="transition hover:text-white">YouTube</a></li>
                             </ul>
                         </div>
                         <div>
                             <p class="font-semibold text-slate-200">Contacto</p>
-                            <ul class="mt-4 space-y-3 text-sm text-slate-400">
-                                <li>info@voipcom.net</li>
-                                <li>WhatsApp: +18297639977</li>
-                                <li>LinkedIn / YouTube / Blog</li>
-                            </ul>
+                            <address class="mt-4 not-italic">
+                                <ul class="space-y-3 text-sm text-slate-400">
+                                    <li><a href="mailto:info@voipcom.net"
+                                            class="transition hover:text-white">info@voipcom.net</a></li>
+                                    <li><a href="https://wa.me/18297639977" target="_blank" rel="noopener noreferrer"
+                                            class="transition hover:text-white">WhatsApp: +1 829 763 9977</a></li>
+                                </ul>
+                            </address>
                         </div>
                     </div>
                 </div>

@@ -1,2 +1,4 @@
 User-agent: *
 Disallow:
+
+Sitemap: https://voipcom.net/sitemap.xml

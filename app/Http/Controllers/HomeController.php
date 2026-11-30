@@ -142,6 +142,29 @@ class HomeController extends Controller
       ],
     ];
 
-    return view('home', compact('services', 'benefits', 'caseStudies', 'courses', 'testimonials', 'youtubeVideos'));
+    $faqs = [
+      [
+        'question' => '¿Qué incluye una implementación de VICIdial para call center?',
+        'answer' => 'Incluye el levantamiento de requisitos, instalación, configuración de campañas y agentes, enrutamiento, reportes, pruebas y acompañamiento para la puesta en producción.',
+      ],
+      [
+        'question' => '¿Pueden integrar Asterisk, Issabel o VICIdial con nuestro CRM?',
+        'answer' => 'Sí. Diseñamos integraciones mediante APIs, webhooks y aplicaciones Laravel para sincronizar contactos, llamadas, resultados de gestión y tareas de seguimiento.',
+      ],
+      [
+        'question' => '¿Ofrecen soporte y optimización para una PBX VoIP existente?',
+        'answer' => 'Sí. Auditamos la configuración, seguridad, calidad de audio, rutas, IVR y capacidad del servidor, y proponemos mejoras priorizadas según el impacto operativo.',
+      ],
+      [
+        'question' => '¿Qué procesos de un call center se pueden automatizar con n8n?',
+        'answer' => 'Se pueden automatizar la asignación y actualización de leads, notificaciones, seguimiento comercial, sincronización con CRM, generación de reportes y otros flujos repetitivos.',
+      ],
+      [
+        'question' => '¿Cómo comienza un proyecto con VOIPCOM.NET?',
+        'answer' => 'Comienza con una conversación sobre objetivos, infraestructura y volumen de operación. Con esa información preparamos el alcance técnico, las etapas y una propuesta comercial.',
+      ],
+    ];
+
+    return view('home', compact('services', 'benefits', 'caseStudies', 'courses', 'testimonials', 'youtubeVideos', 'faqs'));
   }
 }
