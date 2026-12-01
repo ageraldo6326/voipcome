@@ -15,6 +15,39 @@ if (chatTarget && csrfToken) {
         return element;
     };
 
+    const appendBotContent = (element, text) => {
+        const lines = text.split('\n');
+
+        lines.forEach((line, index) => {
+            // n8n returns the WhatsApp call to action using Markdown. Only turn
+            // that known destination into a link; all other content stays text.
+            const match = line.match(/^\[([^\]\r\n]+)\]\((https:\/\/wa\.me\/[^\r\n]+)\)$/);
+            let whatsappUrl = null;
+
+            if (match) {
+                try {
+                    whatsappUrl = new URL(match[2]);
+                } catch {
+                    whatsappUrl = null;
+                }
+            }
+
+            if (whatsappUrl?.protocol === 'https:' && whatsappUrl.hostname === 'wa.me') {
+                const link = createElement('a', 'voipcom-chat-whatsapp-link', match[1]);
+                link.href = whatsappUrl.href;
+                link.target = '_blank';
+                link.rel = 'noopener noreferrer';
+                element.append(link);
+            } else {
+                element.append(document.createTextNode(line));
+            }
+
+            if (index < lines.length - 1) {
+                element.append(document.createTextNode('\n'));
+            }
+        });
+    };
+
     const randomSessionId = () => {
         if (typeof crypto.randomUUID === 'function') {
             return crypto.randomUUID();
@@ -79,7 +112,14 @@ if (chatTarget && csrfToken) {
     messages.setAttribute('aria-relevant', 'additions');
 
     const appendMessage = (text, sender) => {
-        const message = createElement('p', `voipcom-chat-message voipcom-chat-message-${sender}`, text);
+        const message = createElement('p', `voipcom-chat-message voipcom-chat-message-${sender}`);
+
+        if (sender === 'bot') {
+            appendBotContent(message, text);
+        } else {
+            message.textContent = text;
+        }
+
         messages.append(message);
         messages.scrollTop = messages.scrollHeight;
     };
