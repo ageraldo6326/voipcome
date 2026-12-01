@@ -16,36 +16,61 @@ if (chatTarget && csrfToken) {
     };
 
     const appendBotContent = (element, text) => {
-        const lines = text.split('\n');
+        const markdownLink = /\[([^\]\r\n]+)\]\(/g;
+        let cursor = 0;
+        let match;
 
-        lines.forEach((line, index) => {
-            // n8n returns the WhatsApp call to action using Markdown. Only turn
-            // that known destination into a link; all other content stays text.
-            const match = line.match(/^\[([^\]\r\n]+)\]\((https:\/\/wa\.me\/[^\r\n]+)\)$/);
-            let whatsappUrl = null;
+        while ((match = markdownLink.exec(text)) !== null) {
+            const urlStart = markdownLink.lastIndex;
+            let nestedParentheses = 0;
+            let urlEnd = -1;
 
-            if (match) {
-                try {
-                    whatsappUrl = new URL(match[2]);
-                } catch {
-                    whatsappUrl = null;
+            // Locate the Markdown closing parenthesis while allowing balanced
+            // parentheses inside the pre-filled WhatsApp message.
+            for (let index = urlStart; index < text.length; index += 1) {
+                if (text[index] === '\n') {
+                    break;
+                }
+
+                if (text[index] === '(') {
+                    nestedParentheses += 1;
+                } else if (text[index] === ')' && nestedParentheses > 0) {
+                    nestedParentheses -= 1;
+                } else if (text[index] === ')') {
+                    urlEnd = index;
+                    break;
                 }
             }
 
-            if (whatsappUrl?.protocol === 'https:' && whatsappUrl.hostname === 'wa.me') {
+            if (urlEnd === -1) {
+                continue;
+            }
+
+            let whatsappUrl = null;
+
+            try {
+                whatsappUrl = new URL(text.slice(urlStart, urlEnd));
+            } catch {
+                whatsappUrl = null;
+            }
+
+            // n8n returns the WhatsApp call to action using Markdown. Only turn
+            // that known destination into a link; all other content stays text.
+            if (whatsappUrl?.origin === 'https://wa.me') {
+                element.append(document.createTextNode(text.slice(cursor, match.index)));
+
                 const link = createElement('a', 'voipcom-chat-whatsapp-link', match[1]);
                 link.href = whatsappUrl.href;
                 link.target = '_blank';
                 link.rel = 'noopener noreferrer';
                 element.append(link);
-            } else {
-                element.append(document.createTextNode(line));
-            }
 
-            if (index < lines.length - 1) {
-                element.append(document.createTextNode('\n'));
+                cursor = urlEnd + 1;
+                markdownLink.lastIndex = cursor;
             }
-        });
+        }
+
+        element.append(document.createTextNode(text.slice(cursor)));
     };
 
     const randomSessionId = () => {
